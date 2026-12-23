@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meu Cantinho Certo | Imóveis e Loteamentos em Goiânia e Região</title>
+  <title>Meu Cantinho Aqui | Imóveis e Loteamentos em Goiânia e Região</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans">
   <!-- Topo -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
     <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="text-xl font-bold text-emerald-700">Meu Cantinho Certo</div>
-      <a href="https://wa.me/5562999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20Meu%20Cantinho%20Certo%20e%20quero%20atendimento."
+      <div class="text-xl font-bold text-emerald-700">Meu Cantinho Aqui</div>
+      <a href="https://wa.me/5562982642131?text=Ol%C3%A1!%20Vim%20pelo%20site%20Meu%20Cantinho%20Aqui%20e%20quero%20atendimento."
          target="_blank"
          class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
         Falar no WhatsApp
@@ -37,25 +37,82 @@
     </div>
   </section>
 
-  <!-- Vitrine -->
+  <!-- Vitrine Dinâmica -->
   <main class="max-w-5xl mx-auto px-4 pb-16 space-y-12">
     <section id="particulares">
       <h2 class="text-2xl font-bold text-slate-900 mb-4">Captação Particular</h2>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 text-slate-600">
-        Em breve, nossas melhores oportunidades diretas de proprietários aparecerão aqui automaticamente.
+      <div id="lista-particulares" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 text-slate-500">
+          Carregando imóveis...
+        </div>
       </div>
     </section>
 
     <section id="loteamentos">
       <h2 class="text-2xl font-bold text-slate-900 mb-4">Loteamentos em Destaque</h2>
-      <div class="bg-white p-6 rounded-xl border border-slate-200 text-slate-600">
-        Em breve, tabelas e condições atualizadas dos melhores loteamentos da região.
+      <div id="lista-loteamentos" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 text-slate-500">
+          Carregando loteamentos...
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-    © 2026 Meu Cantinho Certo · @meucantinhocerto
+    © 2026 Meu Cantinho Aqui · meucantinhoaqui.com.br
   </footer>
+
+  <!-- Script que lê o arquivo imoveis.json e monta os cards automaticamente -->
+  <script>
+    const WHATSAPP = "5562982642131";
+
+    function criarCard(item) {
+      const msg = encodeURIComponent(`Olá! Vim pelo site Meu Cantinho Aqui e tenho interesse em: ${item.titulo} (${item.localizacao}).`);
+      return `
+        <article class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+          ${item.imagem ? `<img src="${item.imagem}" alt="${item.titulo}" class="w-full h-48 object-cover" />` : `<div class="w-full h-48 bg-slate-200 flex items-center justify-center text-slate-400 text-sm">Sem foto</div>`}
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="text-xs font-semibold uppercase tracking-wide text-emerald-700">${item.localizacao}</span>
+            <h3 class="mt-1 text-lg font-bold text-slate-900">${item.titulo}</h3>
+            <p class="mt-2 text-sm text-slate-600 flex-1">${item.resumo}</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-900">${item.preco}</span>
+              <a href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank"
+                 class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-3 py-2 rounded-lg transition">
+                Tenho interesse
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    async function carregarImoveis() {
+      const divPart = document.getElementById("lista-particulares");
+      const divLote = document.getElementById("lista-loteamentos");
+
+      try {
+        const res = await fetch("./imoveis.json?v=" + Date.now());
+        if (!res.ok) throw new Error("Arquivo não encontrado");
+        const imoveis = await res.json();
+
+        const particulares = imoveis.filter(i => i.categoria === "particular");
+        const loteamentos = imoveis.filter(i => i.categoria === "loteamento");
+
+        divPart.innerHTML = particulares.length
+          ? particulares.map(criarCard).join("")
+          : `<div class="bg-white p-6 rounded-xl border border-slate-200 text-slate-600 col-span-full">Em breve, novas oportunidades diretas de proprietários.</div>`;
+
+        divLote.innerHTML = loteamentos.length
+          ? loteamentos.map(criarCard).join("")
+          : `<div class="bg-white p-6 rounded-xl border border-slate-200 text-slate-600 col-span-full">Em breve, tabelas e condições atualizadas dos melhores loteamentos da região.</div>`;
+      } catch (e) {
+        divPart.innerHTML = `<div class="bg-white p-6 rounded-xl border border-slate-200 text-slate-600 col-span-full">Em breve, novas oportunidades diretas de proprietários.</div>`;
+        divLote.innerHTML = `<div class="bg-white p-6 rounded-xl border border-slate-200 text-slate-600 col-span-full">Em breve, tabelas e condições atualizadas dos melhores loteamentos da região.</div>`;
+      }
+    }
+
+    carregarImoveis();
+  </script>
 </body>
 </html>
