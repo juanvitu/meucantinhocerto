@@ -1,0 +1,18 @@
+[
+  {
+    "categoria": "particular",
+    "titulo": "Casa 3 Quartos com Suíte",
+    "localizacao": "Goiânia - GO",
+    "preco": "Sob consulta",
+    "resumo": "Imóvel exemplo pronto para ser substituído pelas suas captações reais.",
+    "imagem": ""
+  },
+  {
+    "categoria": "loteamento",
+    "titulo": "Lotes em Condomínio Fechado",
+    "localizacao": "Senador Canedo - GO",
+    "preco": "Condições especiais",
+    "resumo": "Exemplo de card para loteamentos e parcerias com entrada facilitada.",
+    "imagem": ""
+  }
+]
