@@ -1,18 +1,10 @@
 [
   {
     "categoria": "particular",
-    "titulo": "Casa 3 Quartos com Suíte",
-    "localizacao": "Goiânia - GO",
+    "titulo": "Lote 463,94 m² com 2 Barracões — Parque Anhanguera II",
+    "localizacao": "Parque Anhanguera II · Goiânia - GO",
     "preco": "Sob consulta",
-    "resumo": "Imóvel exemplo pronto para ser substituído pelas suas captações reais.",
-    "imagem": ""
-  },
-  {
-    "categoria": "loteamento",
-    "titulo": "Lotes em Condomínio Fechado",
-    "localizacao": "Senador Canedo - GO",
-    "preco": "Condições especiais",
-    "resumo": "Exemplo de card para loteamentos e parcerias com entrada facilitada.",
+    "resumo": "Excelente oportunidade na Rua Marechal Rondon (uma das principais do bairro, bom para fins comerciais, depósito, com fundos para a Rua 21 de Abril). Lote amplo com 2 barracões, próximo a supermercado, dois peg-pag e centro espírita.",
     "imagem": ""
   }
 ]
