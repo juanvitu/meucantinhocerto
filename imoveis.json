@@ -5,14 +5,16 @@
     "localizacao": "Parque Anhanguera II · Goiânia - GO",
     "preco": "R$ 409.000,00",
     "resumo": "Excelente oportunidade na Rua 21 de Abril (uma das principais do bairro, bom para fins comerciais, depósito, com fundos para a Rua Marechal Rondon). Lote amplo com 2 barracões, próximo as supermercados, dois peg-pags e centro espírita, colégio, etc",
+    "mapa": "https://maps.app.goo.gl/SwJ6jLjUQwmgAddp7"
     "imagem": ""
   }
-  {
+ {
     "categoria": "particular",
     "titulo": "Lote 192 m² com saída para duas ruas — Parque Anhanguera II",
     "localizacao": "Parque Anhanguera II · Goiânia - GO",
     "preco": "Sob consulta",
     "resumo": "Excelente lote com 192 m² e saída para duas ruas (Rua Santa Marta e Rua Viena), no Parque Anhanguera II. Ótima opção para construção residencial ou projeto com acesso duplo.",
-    "imagem": ""
+    "imagem": "lote-santa-marta.jpg",
+    "mapa": "https://maps.app.goo.gl/TKxZVPe4u1TcmSEu6"
   }
 ]
